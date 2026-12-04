@@ -1,699 +1,2027 @@
 {
-  "scriptVersion": 1,
-  "id": "ui-test-phone-v2",
-  "title": "捡手机",
-  "description": "仅用于界面测试，不含剧情",
-  "revision": 2,
-  "phone": {
-    "owner": "机主",
-    "date": "2026-10-25",
-    "time": "09:41",
-    "battery": 94,
-    "network": "5G",
-    "wallpaper": "apple-wwdc26"
-  },
-  "installedApps": [
-    "appstore",
+  "chats": [
     {
-      "id": "wechat",
-      "name": "微信",
-      "installed": true,
-      "visible": true,
-      "dock": false,
-      "folder": "",
-      "icon": ""
+      "app": "kakao",
+      "id": "chat-sakura",
+      "messages": [
+        {
+          "body": "練習、お疲れ様。\n（中文：练习辛苦了。）",
+          "id": "kakao-sakura-01",
+          "senderId": "sakura"
+        },
+        {
+          "body": "咲良さんもお疲れ様です！今日の振り、最後のところがやっと掴めた気がします。\n（中文：咲良也辛苦了！今天的舞蹈，最后那段我好像终于找到感觉了。）",
+          "id": "kakao-sakura-02",
+          "senderId": "owner"
+        },
+        {
+          "body": "うん、よかった。\n（中文：嗯，太好了。）",
+          "id": "kakao-sakura-03",
+          "senderId": "sakura",
+          "hidden": true
+        },
+        {
+          "body": "肩、まだ痛いですか？温かいミルク買ってきました。\n（中文：肩膀还疼吗？我买了热牛奶。）",
+          "id": "kakao-sakura-04",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "body": "ありがとう。かずは、優しいね。\n（中文：谢谢。一叶，你真温柔啊。）",
+          "id": "kakao-sakura-05",
+          "senderId": "sakura",
+          "hidden": true
+        },
+        {
+          "body": "いえ……咲良さんが頑張ってるのを見てたら、自然と。\n（中文：没有啦……看着咲良这么努力，就自然而然了。）",
+          "id": "kakao-sakura-06",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "body": "明日も9時からだよ。早く寝てね。\n（中文：明天也是9点开始。早点睡哦。）",
+          "id": "kakao-sakura-07",
+          "senderId": "sakura",
+          "hidden": true
+        },
+        {
+          "body": "はい！咲良さんも、ゆっくり休んでください。\n（中文：好的！咲良也要好好休息。）",
+          "id": "kakao-sakura-08",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "body": "ねえ、かずは。最近、なにか書いてる？\n（中文：呐，一叶。最近，你在写什么吗？）",
+          "id": "kakao-sakura-09",
+          "senderId": "sakura",
+          "hidden": true
+        },
+        {
+          "body": "え？書いてる……って、練習メモですか？\n（中文：诶？写东西……是指练习笔记吗？）",
+          "id": "kakao-sakura-10",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "body": "ううん。なんか、夜に写真をあげてる人を見たの。練習室の写真。\n（中文：不是。就是，看到有个人晚上会发照片。练习室的照片。）",
+          "id": "kakao-sakura-11",
+          "senderId": "sakura",
+          "hidden": true
+        },
+        {
+          "body": "練習室の写真……ですか。\n（中文：练习室的照片……吗。）",
+          "id": "kakao-sakura-12",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "body": "うん。カップも、毛布も、見たことあるものばかりだった。\n（中文：嗯。水杯也是，毛毯也是，都是我见过的东西。）",
+          "id": "kakao-sakura-13",
+          "senderId": "sakura",
+          "hidden": true
+        },
+        {
+          "body": "そうなんですね……。\n（中文：是这样啊……。）",
+          "id": "kakao-sakura-14",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "body": "その人の日本語、かずはに似てた。\n（中文：那个人的日文，和一叶很像。）",
+          "id": "kakao-sakura-15",
+          "senderId": "sakura",
+          "hidden": true
+        },
+        {
+          "body": "似てる……んですか。\n（中文：像……吗。）",
+          "id": "kakao-sakura-16",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "body": "あとね、私の誕生日、覚えてる？3月19日。0319。その数字、なんだか懐かしいね。\n（中文：还有啊，我的生日，你还记得吗？3月19日。0319。这个数字，总觉得很怀念呢。）",
+          "id": "kakao-sakura-17",
+          "senderId": "sakura",
+          "hidden": true
+        },
+        {
+          "body": "もちろんです。3月19日です。\n（中文：当然记得。3月19日。）",
+          "id": "kakao-sakura-18",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "body": "かずは。昨日の夜、何時に帰った？\n（中文：一叶。昨天晚上，你几点回去的？）",
+          "id": "kakao-sakura-19",
+          "senderId": "sakura",
+          "hidden": true
+        },
+        {
+          "body": "11時半くらいです。練習室の灯を消してから……。\n（中文：大概11点半。把练习室的灯关了之后才走的……。）",
+          "id": "kakao-sakura-20",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "body": "そう。わかった。会って話そう。\n（中文：这样啊。我知道了。见面再说吧。）",
+          "id": "kakao-sakura-21",
+          "senderId": "sakura",
+          "hidden": true
+        },
+        {
+          "body": "会って……話す、んですか？\n（中文：见面……再说吗？）",
+          "id": "kakao-sakura-22",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "kakao-sakura-23",
+          "body": "あの写真、わかったよ。練習室で待ってる。\n（中文：那张照片，我认出来了。我在练习室等你。）",
+          "senderId": "sakura",
+          "hidden": true
+        }
+      ],
+      "participants": [
+        "sakura",
+        "owner"
+      ],
+      "title": "宫脇咲良"
     },
     {
-      "id": "douyin",
-      "name": "抖音",
-      "installed": true,
-      "visible": true,
-      "dock": false,
-      "folder": "",
-      "icon": ""
+      "app": "kakao",
+      "id": "chat-group",
+      "messages": [
+        {
+          "body": "오늘 연습 진짜 힘들었어ㅠㅠ 다들 수고했어!! 💪✨\n（中文：今天练习真的好累ㅠㅠ 大家都辛苦了！！）",
+          "id": "kakao-group-01",
+          "senderId": "yunjin",
+          "hidden": true
+        },
+        {
+          "body": "그래도 마지막 안무는 완벽했잖아! 내가 봤어 😤\n（中文：不过最后的编舞不是很完美吗！我都看到了）",
+          "id": "kakao-group-02",
+          "senderId": "chaewon",
+          "hidden": true
+        },
+        {
+          "body": "사쿠라 언니, 어깨는 어때? 오늘은 좀 쉬어야 해\n（中文：咲良姐姐，肩膀怎么样？今天要好好休息一下）",
+          "id": "kakao-group-03",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "body": "카즈하 언니는 사쿠라 언니한테만 잘해주는 거 같아~ ㅋㅋ\n（中文：一叶姐姐好像只对咲良姐姐这么好~）",
+          "id": "kakao-group-04",
+          "senderId": "eunchae",
+          "hidden": true
+        },
+        {
+          "body": "うん、ありがとう。かずは、今日もミルクありがとう。\n（中文：嗯，谢谢。一叶，今天的牛奶也谢谢你。）",
+          "id": "kakao-group-05",
+          "senderId": "sakura",
+          "hidden": true
+        }
+      ],
+      "participants": [
+        "sakura",
+        "chaewon",
+        "yunjin",
+        "eunchae",
+        "owner"
+      ],
+      "title": "LE SSERAFIM ♡"
     },
-    "phone",
-    "messages",
-    "contacts",
-    "photos",
     {
-      "id": "camera",
-      "name": "相机",
-      "installed": true,
-      "visible": true,
-      "dock": true,
-      "folder": "",
-      "icon": ""
+      "app": "kakao",
+      "id": "chat-chaewon",
+      "messages": [
+        {
+          "body": "카즈하야, 오늘 연습 때 그 턴 진짜 잘했어!\n（中文：一叶，今天练习时那个转身真的做得很好！）",
+          "id": "kakao-chaewon-01",
+          "senderId": "chaewon",
+          "hidden": true
+        },
+        {
+          "body": "진짜? 고마워, 채원아! 아, 사쿠라 언니 어깨가 좀 안 좋아 보이던데…\n（中文：真的吗？谢谢你，采源！啊，咲良姐姐的肩膀好像有点不太好……）",
+          "id": "kakao-chaewon-02",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "body": "ㅋㅋㅋ 카즈하는 사쿠라 언니 얘기만 하면 눈이 반짝여\n（中文：ㅋㅋㅋ 一叶一提到咲良姐姐眼睛就发亮）",
+          "id": "kakao-chaewon-03",
+          "senderId": "chaewon",
+          "hidden": true
+        },
+        {
+          "body": "에이, 무슨 소리야… 그냥 걱정돼서 그래\n（中文：哎呀，瞎说什么呢……只是担心而已）",
+          "id": "kakao-chaewon-04",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "body": "알았어 알았어, 장난이야! 그래도 너 진짜 잘 챙기더라\n（中文：知道啦知道啦，开玩笑的！不过你真的很会照顾人）",
+          "id": "kakao-chaewon-05",
+          "senderId": "chaewon",
+          "hidden": true
+        },
+        {
+          "body": "고마워! 내일도 같이 화이팅하자\n（中文：谢谢！明天也一起加油吧）",
+          "id": "kakao-chaewon-06",
+          "senderId": "owner",
+          "hidden": true
+        }
+      ],
+      "participants": [
+        "chaewon",
+        "owner"
+      ],
+      "title": "金采源"
     },
-    "safari",
-    "notes",
-    "calendar",
-    "mail",
-    "clock",
-    "reminders",
-    "files",
-    "music",
-    "maps",
-    "weather",
-    "wallet",
-    "health",
-    "find",
-    "calculator",
-    "settings",
-    "qq",
-    "weibo",
-    "redbook",
-    "bilibili",
-    "alipay",
-    "taobao",
-    "netease",
-    "delivery",
-    "forum",
-    "whatsapp",
-    "instagram",
-    "tiktok",
-    "twitter",
-    "telegram",
-    "discord",
-    "youtube",
-    "line",
-    "snapchat",
-    "facebook",
-    "messenger",
-    "reddit",
-    "spotify",
-    "netflix",
-    "pinterest",
-    "threads",
-    "kakao"
+    {
+      "app": "kakao",
+      "id": "chat-yunjin",
+      "messages": [
+        {
+          "body": "카즈하야!!! 오늘 저녁 뭐 먹어?? 🍜✨\n（中文：一叶！！！今天晚上吃什么？？）",
+          "id": "kakao-yunjin-01",
+          "senderId": "yunjin",
+          "hidden": true
+        },
+        {
+          "body": "김치찌개 어때? 사쿠라 언니도 따뜻한 거 좋아하잖아\n（中文：泡菜汤怎么样？咲良姐姐也喜欢热乎的东西嘛）",
+          "id": "kakao-yunjin-02",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "body": "완전 좋아!! 😭💛 근데 카즈하야, 너 사쿠라 언니 어깨만 신경 쓰는 거 아니야? ㅋㅋ\n（中文：完全喜欢！！不过一叶，你是不是只关心咲良姐姐的肩膀啊？ㅋㅋ）",
+          "id": "kakao-yunjin-03",
+          "senderId": "yunjin",
+          "hidden": true
+        },
+        {
+          "body": "아니야, 윤진아도 힘들었잖아. 다들 고생했어\n（中文：不是啦，允真你也累了。大家都辛苦了）",
+          "id": "kakao-yunjin-04",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "body": "ㅋㅋㅋ 알았어!! 내일 녹음도 화이팅하자!! 🌈\n（中文：ㅋㅋㅋ 知道啦！！明天录音也要加油！！）",
+          "id": "kakao-yunjin-05",
+          "senderId": "yunjin",
+          "hidden": true
+        },
+        {
+          "body": "응! 윤진아, 오늘도 수고했어\n（中文：嗯！允真，今天也辛苦了）",
+          "id": "kakao-yunjin-06",
+          "senderId": "owner",
+          "hidden": true
+        }
+      ],
+      "participants": [
+        "yunjin",
+        "owner"
+      ],
+      "title": "许允真"
+    },
+    {
+      "app": "kakao",
+      "id": "chat-eunchae",
+      "messages": [
+        {
+          "body": "카즈하 언니, 오늘 연습 끝나고 뭐 해?\n（中文：一叶姐姐，今天练习结束后要做什么？）",
+          "id": "kakao-eunchae-01",
+          "senderId": "eunchae",
+          "hidden": true
+        },
+        {
+          "body": "숙소 가서 좀 쉴 거야. 사쿠라 언니한테 줄 모포도 챙겨야 하고\n（中文：回宿舍休息一下。还要带上给咲良姐姐的毛毯）",
+          "id": "kakao-eunchae-02",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "body": "언니는 진짜 사쿠라 언니만 챙겨~ 나도 모포 필요해 ㅠㅠ\n（中文：姐姐真的只照顾咲良姐姐~ 我也需要毛毯 ㅠㅠ）",
+          "id": "kakao-eunchae-03",
+          "senderId": "eunchae",
+          "hidden": true
+        },
+        {
+          "body": "은채한테도 줄게! 내일 아침 9시야, 잊지 마\n（中文：也给恩採带一条！明天早上9点，别忘了）",
+          "id": "kakao-eunchae-04",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "body": "응!! 언니, 오늘도 수고했어 💕\n（中文：嗯！！姐姐，今天也辛苦了）",
+          "id": "kakao-eunchae-05",
+          "senderId": "eunchae",
+          "hidden": true
+        }
+      ],
+      "participants": [
+        "eunchae",
+        "owner"
+      ],
+      "title": "洪恩採"
+    }
   ],
   "contacts": [
     {
-      "id": "test-contact",
-      "name": "测试联系人",
-      "phone": "",
-      "bio": "这是一条测试内容。"
-    }
-  ],
-  "chats": [
-    {
-      "id": "test-chat-messages",
-      "app": "messages",
-      "title": "测试会话",
-      "participants": [
-        "owner",
-        "test-contact"
-      ],
-      "messages": [
-        {
-          "id": "test-message-messages",
-          "body": "这是一条测试消息。",
-          "senderId": "test-contact"
-        }
-      ]
+      "avatar": "",
+      "bio": "队友，温柔但有点疏离。",
+      "id": "sakura",
+      "name": "宫脇咲良",
+      "phone": "010-0319-0319"
     },
     {
-      "id": "test-chat-wechat",
-      "app": "wechat",
-      "title": "测试会话",
-      "participants": [
-        "owner",
-        "test-contact"
-      ],
-      "messages": [
-        {
-          "id": "test-message-wechat",
-          "body": "这是一条测试消息。",
-          "senderId": "test-contact"
-        }
-      ]
+      "avatar": "",
+      "bio": "队友，可爱，偶尔虚张声势。",
+      "id": "chaewon",
+      "name": "金采源",
+      "phone": "010-0821-1004"
     },
     {
-      "id": "test-chat-qq",
-      "app": "qq",
-      "title": "测试会话",
-      "participants": [
-        "owner",
-        "test-contact"
-      ],
-      "messages": [
-        {
-          "id": "test-message-qq",
-          "body": "这是一条测试消息。",
-          "senderId": "test-contact"
-        }
-      ]
+      "avatar": "",
+      "bio": "队友，情绪多，乐观，爱用 emoji。",
+      "id": "yunjin",
+      "name": "许允真",
+      "phone": "010-1008-2002"
     },
     {
-      "id": "test-chat-whatsapp",
-      "app": "whatsapp",
-      "title": "测试会话",
-      "participants": [
-        "owner",
-        "test-contact"
-      ],
-      "messages": [
-        {
-          "id": "test-message-whatsapp",
-          "body": "这是一条测试消息。",
-          "senderId": "test-contact"
-        }
-      ]
-    },
-    {
-      "id": "test-chat-telegram",
-      "app": "telegram",
-      "title": "测试会话",
-      "participants": [
-        "owner",
-        "test-contact"
-      ],
-      "messages": [
-        {
-          "id": "test-message-telegram",
-          "body": "这是一条测试消息。",
-          "senderId": "test-contact"
-        }
-      ]
-    },
-    {
-      "id": "test-chat-discord",
-      "app": "discord",
-      "title": "测试会话",
-      "participants": [
-        "owner",
-        "test-contact"
-      ],
-      "messages": [
-        {
-          "id": "test-message-discord",
-          "body": "这是一条测试消息。",
-          "senderId": "test-contact"
-        }
-      ]
-    },
-    {
-      "id": "test-chat-line",
-      "app": "line",
-      "title": "测试会话",
-      "participants": [
-        "owner",
-        "test-contact"
-      ],
-      "messages": [
-        {
-          "id": "test-message-line",
-          "body": "这是一条测试消息。",
-          "senderId": "test-contact"
-        }
-      ]
-    },
-    {
-      "id": "test-chat-messenger",
-      "app": "messenger",
-      "title": "测试会话",
-      "participants": [
-        "owner",
-        "test-contact"
-      ],
-      "messages": [
-        {
-          "id": "test-message-messenger",
-          "body": "这是一条测试消息。",
-          "senderId": "test-contact"
-        }
-      ]
-    },
-    {
-      "id": "test-chat-kakao",
-      "app": "kakao",
-      "title": "测试会话",
-      "participants": [
-        "owner",
-        "test-contact"
-      ],
-      "messages": [
-        {
-          "id": "test-message-kakao",
-          "body": "这是一条测试消息。",
-          "senderId": "test-contact"
-        },
-        {
-          "id": "test-reply-kakao",
-          "body": "这是一条测试回复。",
-          "senderId": "owner"
-        }
-      ]
+      "avatar": "",
+      "bio": "队友，可爱。",
+      "id": "eunchae",
+      "name": "洪恩採",
+      "phone": "010-1110-2006"
     }
   ],
   "content": {
-    "phone": [
-      {
-        "id": "test-item-phone",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "contacts": [
-      {
-        "id": "test-item-contacts",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "photos": [
-      {
-        "id": "test-item-photos",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "camera": [
-      {
-        "id": "test-item-camera",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "safari": [
-      {
-        "id": "test-item-safari",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "notes": [
-      {
-        "id": "test-item-notes",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
     "calendar": [
       {
-        "id": "test-item-calendar",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "mail": [
+        "body": "12月4日 09:00-21:00 · 练习室",
+        "id": "cal-practice",
+        "kind": "event",
+        "time": "2026-12-04 09:00",
+        "title": "练习"
+      },
       {
-        "id": "test-item-mail",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "clock": [
+        "body": "12月5日 10:00 · 录音室",
+        "id": "cal-recording",
+        "kind": "event",
+        "time": "2026-12-05 10:00",
+        "title": "录音"
+      },
       {
-        "id": "test-item-clock",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "reminders": [
+        "body": "3月19日，咲良的生日。记得准备蛋糕。",
+        "id": "cal-sakura-birthday",
+        "kind": "event",
+        "time": "2026-03-19 00:00",
+        "title": "咲良的生日"
+      },
       {
-        "id": "test-item-reminders",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "files": [
-      {
-        "id": "test-item-files",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "music": [
-      {
-        "id": "test-item-music",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "maps": [
-      {
-        "id": "test-item-maps",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "weather": [
-      {
-        "id": "test-item-weather",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "wallet": [
-      {
-        "id": "test-item-wallet",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "health": [
-      {
-        "id": "test-item-health",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "find": [
-      {
-        "id": "test-item-find",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "calculator": [
-      {
-        "id": "test-item-calculator",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "settings": [
-      {
-        "id": "test-item-settings",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "weibo": [
-      {
-        "id": "test-item-weibo",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "redbook": [
-      {
-        "id": "test-item-redbook",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "douyin": [
-      {
-        "id": "test-item-douyin",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "bilibili": [
-      {
-        "id": "test-item-bilibili",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "alipay": [
-      {
-        "id": "test-item-alipay",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "taobao": [
-      {
-        "id": "test-item-taobao",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "netease": [
-      {
-        "id": "test-item-netease",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "delivery": [
-      {
-        "id": "test-item-delivery",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "forum": [
-      {
-        "id": "test-item-forum",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
+        "body": "12月6日 · 一叶值日，收拾练习室。",
+        "id": "cal-dorm",
+        "kind": "event",
+        "time": "2026-12-06 09:00",
+        "title": "宿舍值日"
       }
     ],
     "instagram": [
       {
-        "id": "test-item-instagram",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "tiktok": [
-      {
-        "id": "test-item-tiktok",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "twitter": [
-      {
-        "id": "test-item-twitter",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "youtube": [
-      {
-        "id": "test-item-youtube",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "snapchat": [
-      {
-        "id": "test-item-snapchat",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "facebook": [
-      {
-        "id": "test-item-facebook",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "reddit": [
-      {
-        "id": "test-item-reddit",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "spotify": [
-      {
-        "id": "test-item-spotify",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "netflix": [
-      {
-        "id": "test-item-netflix",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "pinterest": [
-      {
-        "id": "test-item-pinterest",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "threads": [
-      {
-        "id": "test-item-threads",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      },
-      {
-        "id": "test-threads-message-1",
-        "title": "测试会话1",
-        "body": "这是一条测试消息。",
-        "sender": "测试联系人1",
-        "folder": "私信"
-      },
-      {
-        "id": "test-threads-activity-1",
-        "title": "测试动态1",
-        "body": "这是一条测试回复动态。",
-        "sender": "测试用户1",
+        "body": "練習室の灯は、まだついている。彼女の背中と、水筒と、毛布。今日も、最後まで。\n（中文：练习室的灯还亮着。她的背影、水杯和毛毯。今天也是，练到最后。）",
+        "hidden": true,
+        "id": "secret-1",
+        "kind": "post",
         "meta": {
-          "activityType": "reply"
-        }
+          "account": "mada_akari",
+          "bio": "练习结束后，灯还亮着的时候写一点东西。"
+        },
+        "password": "0319",
+        "sender": "まだ明かり",
+        "title": "まだ明かり · 练习室的灯"
       },
       {
-        "id": "test-threads-message-2",
-        "title": "测试会话2",
-        "body": "这是一条测试消息。",
-        "sender": "测试联系人2",
-        "folder": "私信"
-      },
-      {
-        "id": "test-threads-activity-2",
-        "title": "测试动态2",
-        "body": "这是一条测试回复动态。",
-        "sender": "测试用户2",
+        "body": "テーブルの上のホットミルク。冷めないうちに、と思ったけど、彼女はまだ踊っている。\n（中文：桌上的热牛奶。本想着趁热喝，她却还在跳舞。）",
+        "hidden": true,
+        "id": "secret-2",
+        "kind": "post",
         "meta": {
-          "activityType": "reply"
-        }
+          "account": "mada_akari"
+        },
+        "password": "0319",
+        "sender": "まだ明かり",
+        "title": "まだ明かり · 热牛奶"
       },
       {
-        "id": "test-threads-message-3",
-        "title": "测试会话3",
-        "body": "这是一条测试消息。",
-        "sender": "测试联系人3",
-        "folder": "私信"
-      },
-      {
-        "id": "test-threads-activity-3",
-        "title": "测试动态3",
-        "body": "这是一条测试回复动态。",
-        "sender": "测试用户3",
+        "body": "毛布をたたんだ。彼女が眠ったあと、そっとかけた毛布。明日も、灯がついていますように。\n（中文：叠好了毛毯。是她睡着后，我轻轻给她盖上的那条。愿明天，灯还亮着。）",
+        "hidden": true,
+        "id": "secret-3",
+        "kind": "post",
         "meta": {
-          "activityType": "reply"
-        }
+          "account": "mada_akari"
+        },
+        "password": "0319",
+        "sender": "まだ明かり",
+        "title": "まだ明かり · 叠好的毛毯"
       }
     ],
-    "appstore": [
+    "mail": [
       {
-        "id": "test-appstore",
-        "title": "测试内容",
-        "body": "这是一条测试内容。"
+        "body": "明天10点录音，9点集合。请准时到练习室。",
+        "id": "mail-schedule",
+        "kind": "text",
+        "sender": "经纪公司",
+        "title": "公司行程通知"
+      }
+    ],
+    "notes": [
+      {
+        "body": "明天9点集合。最后一段转身再练三遍。咲良的肩膀，让她早点休息。",
+        "id": "note-practice",
+        "kind": "note",
+        "title": "练习要点"
+      },
+      {
+        "body": "今天咲良练到最后，灯还亮着。我把毛毯轻轻盖在她身上。有些话，现在还说不出口。",
+        "id": "note-diary",
+        "kind": "note",
+        "title": "一叶的日记"
+      },
+      {
+        "body": "咲良，今天你练舞的背影，我偷偷记下来了。热牛奶凉了也没关系，毛毯我叠好了。有些话，我还说不出口，但灯还亮着的时候，我想一直看着你练习。\n（中文：咲良，今天你练舞的背影，我偷偷记下来了。热牛奶凉了也没关系，毛毯我叠好了。有些话，我还说不出口，但灯还亮着的时候，我想一直看着你练习。）",
+        "folder": "私人笔记",
+        "hidden": true,
+        "id": "note-secret",
+        "kind": "note",
+        "password": "0319",
+        "title": "给咲良的便签（没发出去）"
+      }
+    ],
+    "phone": [
+      {
+        "body": "未接来电 · 21:52",
+        "id": "call-sakura-history",
+        "kind": "call",
+        "meta": {
+          "phone": "010-0319-0319"
+        },
+        "title": "宫脇咲良"
+      }
+    ],
+    "photos": [
+      {
+        "body": "排练结束后，镜子前最后一次合练。",
+        "id": "photo-practice",
+        "kind": "image",
+        "title": "练习室的镜子"
+      },
+      {
+        "body": "一叶煮的泡菜汤，桌上摆着五个人的碗。",
+        "id": "photo-dinner",
+        "kind": "image",
+        "title": "宿舍晚饭"
+      },
+      {
+        "body": "夜里练习室，咲良还在练舞，灯还亮着。",
+        "id": "photo-sakura-back",
+        "kind": "image",
+        "title": "咲良练习的背影"
+      },
+      {
+        "body": "咲良座位旁放着一叶买的热牛奶。",
+        "id": "photo-milk",
+        "kind": "image",
+        "title": "桌上的热牛奶"
+      },
+      {
+        "body": "沙发上叠好的毛毯，是咲良睡着时一叶给她盖的那条。",
+        "hidden": true,
+        "id": "photo-hidden",
+        "kind": "image",
+        "title": "盖好的毛毯"
       }
     ]
   },
-  "variables": {},
-  "events": [],
-  "tests": []
+  "description": "纯虚构同人故事：捡到中村一叶的手机，翻练习室和宿舍的日常，慢慢发现她藏在 Instagram 小号里的暗恋，直到宫脇咲良来找她说清楚。",
+  "events": [
+    {
+      "id": "welcome",
+      "label": "开始",
+      "type": "start",
+      "actions": [
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk：咲良发来一条消息"
+        }
+      ]
+    },
+    {
+      "id": "read-password-clue",
+      "label": "聊天发现密码",
+      "event": "read",
+      "target": "kakao-sakura-17",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "photo-hidden",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "note-secret",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "secret-1",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "secret-2",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "secret-3",
+          "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "相册：一张隐藏照片已可查看"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "Instagram：一个隐藏账号有了新动态"
+        }
+      ]
+    },
+    {
+      "id": "unlock-sakura-03",
+      "label": "咲良聊天第3条",
+      "event": "read",
+      "target": "kakao-sakura-02",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-sakura-03",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-sakura-04",
+      "label": "咲良聊天第4条",
+      "event": "read",
+      "target": "kakao-sakura-03",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-sakura-04",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-sakura-05",
+      "label": "咲良聊天第5条",
+      "event": "read",
+      "target": "kakao-sakura-04",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-sakura-05",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-sakura-06",
+      "label": "咲良聊天第6条",
+      "event": "read",
+      "target": "kakao-sakura-05",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-sakura-06",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-sakura-07",
+      "label": "咲良聊天第7条",
+      "event": "read",
+      "target": "kakao-sakura-06",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-sakura-07",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-sakura-08",
+      "label": "咲良聊天第8条",
+      "event": "read",
+      "target": "kakao-sakura-07",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-sakura-08",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-sakura-09",
+      "label": "咲良聊天第9条",
+      "event": "read",
+      "target": "kakao-sakura-08",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-sakura-09",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-sakura-10",
+      "label": "咲良聊天第10条",
+      "event": "read",
+      "target": "kakao-sakura-09",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-sakura-10",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-sakura-11",
+      "label": "咲良聊天第11条",
+      "event": "read",
+      "target": "kakao-sakura-10",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-sakura-11",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-sakura-12",
+      "label": "咲良聊天第12条",
+      "event": "read",
+      "target": "kakao-sakura-11",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-sakura-12",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-sakura-13",
+      "label": "咲良聊天第13条",
+      "event": "read",
+      "target": "kakao-sakura-12",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-sakura-13",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-sakura-14",
+      "label": "咲良聊天第14条",
+      "event": "read",
+      "target": "kakao-sakura-13",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-sakura-14",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-sakura-15",
+      "label": "咲良聊天第15条",
+      "event": "read",
+      "target": "kakao-sakura-14",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-sakura-15",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-sakura-16",
+      "label": "咲良聊天第16条",
+      "event": "read",
+      "target": "kakao-sakura-15",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-sakura-16",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-sakura-17",
+      "label": "咲良聊天第17条",
+      "event": "read",
+      "target": "kakao-sakura-16",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-sakura-17",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-sakura-18",
+      "label": "咲良聊天第18条",
+      "event": "read",
+      "target": "kakao-sakura-17",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-sakura-18",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-sakura-19",
+      "label": "咲良聊天第19条",
+      "event": "read",
+      "target": "kakao-sakura-18",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-sakura-19",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-sakura-20",
+      "label": "咲良聊天第20条",
+      "event": "read",
+      "target": "kakao-sakura-19",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-sakura-20",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-sakura-21",
+      "label": "咲良聊天第21条",
+      "event": "read",
+      "target": "kakao-sakura-20",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-sakura-21",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-sakura-22",
+      "label": "咲良聊天第22条",
+      "event": "read",
+      "target": "kakao-sakura-21",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-sakura-22",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "read-secret-1",
+      "label": "读小号第1条",
+      "event": "read",
+      "target": "secret-1",
+      "next": [
+        "gate-secrets"
+      ]
+    },
+    {
+      "id": "read-secret-2",
+      "label": "读小号第2条",
+      "event": "read",
+      "target": "secret-2",
+      "next": [
+        "gate-secrets"
+      ]
+    },
+    {
+      "id": "read-secret-3",
+      "label": "读小号第3条",
+      "event": "read",
+      "target": "secret-3",
+      "next": [
+        "gate-secrets"
+      ]
+    },
+    {
+      "id": "gate-secrets",
+      "label": "三条小号都读完了",
+      "type": "action",
+      "conditions": [
+        {
+          "key": "read:secret-1",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "read:secret-2",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "read:secret-3",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "next": [
+        "reveal-teammates"
+      ]
+    },
+    {
+      "id": "reveal-teammates",
+      "label": "队友们发来消息",
+      "type": "delay",
+      "delayMs": 1000,
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-group-01",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "kakao-chaewon-01",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "kakao-yunjin-01",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "kakao-eunchae-01",
+          "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk：采源发来一条消息"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk：允真发来一条消息"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk：恩採发来一条消息"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk：群聊有了新消息"
+        }
+      ]
+    },
+    {
+      "id": "unlock-kakao-group-02",
+      "label": "kakao-group第2条",
+      "event": "read",
+      "target": "kakao-group-01",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-group-02",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-kakao-group-03",
+      "label": "kakao-group第3条",
+      "event": "read",
+      "target": "kakao-group-02",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-group-03",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-kakao-group-04",
+      "label": "kakao-group第4条",
+      "event": "read",
+      "target": "kakao-group-03",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-group-04",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-kakao-group-05",
+      "label": "kakao-group第5条",
+      "event": "read",
+      "target": "kakao-group-04",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-group-05",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-kakao-chaewon-02",
+      "label": "kakao-chaewon第2条",
+      "event": "read",
+      "target": "kakao-chaewon-01",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-chaewon-02",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-kakao-chaewon-03",
+      "label": "kakao-chaewon第3条",
+      "event": "read",
+      "target": "kakao-chaewon-02",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-chaewon-03",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-kakao-chaewon-04",
+      "label": "kakao-chaewon第4条",
+      "event": "read",
+      "target": "kakao-chaewon-03",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-chaewon-04",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-kakao-chaewon-05",
+      "label": "kakao-chaewon第5条",
+      "event": "read",
+      "target": "kakao-chaewon-04",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-chaewon-05",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-kakao-chaewon-06",
+      "label": "kakao-chaewon第6条",
+      "event": "read",
+      "target": "kakao-chaewon-05",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-chaewon-06",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-kakao-yunjin-02",
+      "label": "kakao-yunjin第2条",
+      "event": "read",
+      "target": "kakao-yunjin-01",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-yunjin-02",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-kakao-yunjin-03",
+      "label": "kakao-yunjin第3条",
+      "event": "read",
+      "target": "kakao-yunjin-02",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-yunjin-03",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-kakao-yunjin-04",
+      "label": "kakao-yunjin第4条",
+      "event": "read",
+      "target": "kakao-yunjin-03",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-yunjin-04",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-kakao-yunjin-05",
+      "label": "kakao-yunjin第5条",
+      "event": "read",
+      "target": "kakao-yunjin-04",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-yunjin-05",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-kakao-yunjin-06",
+      "label": "kakao-yunjin第6条",
+      "event": "read",
+      "target": "kakao-yunjin-05",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-yunjin-06",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-kakao-eunchae-02",
+      "label": "kakao-eunchae第2条",
+      "event": "read",
+      "target": "kakao-eunchae-01",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-eunchae-02",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-kakao-eunchae-03",
+      "label": "kakao-eunchae第3条",
+      "event": "read",
+      "target": "kakao-eunchae-02",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-eunchae-03",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-kakao-eunchae-04",
+      "label": "kakao-eunchae第4条",
+      "event": "read",
+      "target": "kakao-eunchae-03",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-eunchae-04",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "unlock-kakao-eunchae-05",
+      "label": "kakao-eunchae第5条",
+      "event": "read",
+      "target": "kakao-eunchae-04",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-eunchae-05",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "trigger-final-kakao-group-05",
+      "label": "群聊读完",
+      "event": "read",
+      "target": "kakao-group-05",
+      "next": [
+        "gate-teammates"
+      ]
+    },
+    {
+      "id": "trigger-final-kakao-chaewon-06",
+      "label": "采源聊天读完",
+      "event": "read",
+      "target": "kakao-chaewon-06",
+      "next": [
+        "gate-teammates"
+      ]
+    },
+    {
+      "id": "trigger-final-kakao-yunjin-06",
+      "label": "允真聊天读完",
+      "event": "read",
+      "target": "kakao-yunjin-06",
+      "next": [
+        "gate-teammates"
+      ]
+    },
+    {
+      "id": "trigger-final-kakao-eunchae-05",
+      "label": "恩採聊天读完",
+      "event": "read",
+      "target": "kakao-eunchae-05",
+      "next": [
+        "gate-teammates"
+      ]
+    },
+    {
+      "id": "gate-teammates",
+      "label": "队友聊天都读完了",
+      "type": "action",
+      "conditions": [
+        {
+          "key": "read:kakao-group-05",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "read:kakao-chaewon-06",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "read:kakao-yunjin-06",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "read:kakao-eunchae-05",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "next": [
+        "reveal-final"
+      ]
+    },
+    {
+      "id": "reveal-final",
+      "label": "咲良发来消息",
+      "type": "delay",
+      "delayMs": 1000,
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "kakao-sakura-23",
+          "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk：咲良发来一条消息"
+        }
+      ]
+    },
+    {
+      "id": "read-final",
+      "label": "读到咲良的消息",
+      "event": "read",
+      "target": "kakao-sakura-23",
+      "next": [
+        "decision"
+      ]
+    },
+    {
+      "id": "decision",
+      "label": "如何处理这部手机？",
+      "type": "choice",
+      "next": [
+        "meet-sakura",
+        "return-quiet",
+        "leave-at-door"
+      ]
+    },
+    {
+      "id": "meet-sakura",
+      "label": "说清楚",
+      "type": "ending",
+      "actions": [
+        {
+          "type": "ending",
+          "key": "",
+          "value": "说清楚：手机震了一下，咲良发来一条新消息：‘那张照片，我认出来了。我在练习室等你。’"
+        }
+      ]
+    },
+    {
+      "id": "return-quiet",
+      "label": "只还手机",
+      "type": "ending",
+      "actions": [
+        {
+          "type": "ending",
+          "key": "",
+          "value": "只还手机：你把手机还给一叶，什么都没说，小号的秘密还留在手机里。"
+        }
+      ]
+    },
+    {
+      "id": "leave-at-door",
+      "label": "留在门口",
+      "type": "ending",
+      "actions": [
+        {
+          "type": "ending",
+          "key": "",
+          "value": "留在门口：你把手机放在宿舍门口，等一叶自己回来取。"
+        }
+      ]
+    }
+  ],
+  "id": "lesseafim-dorm-days",
+  "installedApps": [
+    "appstore",
+    "phone",
+    "messages",
+    "contacts",
+    "photos",
+    "camera",
+    "notes",
+    "calendar",
+    "mail",
+    "clock",
+    "maps",
+    "wallet",
+    "settings",
+    "safari",
+    "music",
+    "instagram",
+    "twitter",
+    "whatsapp",
+    "kakao"
+  ],
+  "phone": {
+    "battery": 86,
+    "date": "2026-12-04",
+    "network": "5G",
+    "owner": "中村一叶",
+    "passcode": "0319",
+    "time": "21:41",
+    "wallpaper": "snow"
+  },
+  "revision": 2,
+  "scriptVersion": 1,
+  "tests": [
+    {
+      "name": "meet-sakura",
+      "ending": "说清楚：手机震了一下，咲良发来一条新消息：‘那张照片，我认出来了。我在练习室等你。’",
+      "expectUnlocked": [
+        "photo-hidden",
+        "note-secret",
+        "secret-1",
+        "secret-2",
+        "secret-3",
+        "kakao-group-01",
+        "kakao-chaewon-01",
+        "kakao-yunjin-01",
+        "kakao-eunchae-01",
+        "kakao-sakura-23"
+      ],
+      "steps": [
+        {
+          "event": "read",
+          "target": "kakao-sakura-01"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-02"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-03"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-04"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-05"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-06"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-07"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-08"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-09"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-10"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-11"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-12"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-13"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-14"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-15"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-16"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-17"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-18"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-19"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-20"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-21"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-22"
+        },
+        {
+          "event": "read",
+          "target": "photo-hidden"
+        },
+        {
+          "event": "read",
+          "target": "note-secret",
+          "password": "0319"
+        },
+        {
+          "event": "read",
+          "target": "secret-1",
+          "password": "0319"
+        },
+        {
+          "event": "read",
+          "target": "secret-2",
+          "password": "0319"
+        },
+        {
+          "event": "read",
+          "target": "secret-3",
+          "password": "0319"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "read",
+          "target": "kakao-group-01"
+        },
+        {
+          "event": "read",
+          "target": "kakao-group-02"
+        },
+        {
+          "event": "read",
+          "target": "kakao-group-03"
+        },
+        {
+          "event": "read",
+          "target": "kakao-group-04"
+        },
+        {
+          "event": "read",
+          "target": "kakao-group-05"
+        },
+        {
+          "event": "read",
+          "target": "kakao-chaewon-01"
+        },
+        {
+          "event": "read",
+          "target": "kakao-chaewon-02"
+        },
+        {
+          "event": "read",
+          "target": "kakao-chaewon-03"
+        },
+        {
+          "event": "read",
+          "target": "kakao-chaewon-04"
+        },
+        {
+          "event": "read",
+          "target": "kakao-chaewon-05"
+        },
+        {
+          "event": "read",
+          "target": "kakao-chaewon-06"
+        },
+        {
+          "event": "read",
+          "target": "kakao-yunjin-01"
+        },
+        {
+          "event": "read",
+          "target": "kakao-yunjin-02"
+        },
+        {
+          "event": "read",
+          "target": "kakao-yunjin-03"
+        },
+        {
+          "event": "read",
+          "target": "kakao-yunjin-04"
+        },
+        {
+          "event": "read",
+          "target": "kakao-yunjin-05"
+        },
+        {
+          "event": "read",
+          "target": "kakao-yunjin-06"
+        },
+        {
+          "event": "read",
+          "target": "kakao-eunchae-01"
+        },
+        {
+          "event": "read",
+          "target": "kakao-eunchae-02"
+        },
+        {
+          "event": "read",
+          "target": "kakao-eunchae-03"
+        },
+        {
+          "event": "read",
+          "target": "kakao-eunchae-04"
+        },
+        {
+          "event": "read",
+          "target": "kakao-eunchae-05"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-23"
+        },
+        {
+          "choose": "meet-sakura"
+        }
+      ]
+    },
+    {
+      "name": "return-quiet",
+      "ending": "只还手机：你把手机还给一叶，什么都没说，小号的秘密还留在手机里。",
+      "expectUnlocked": [
+        "photo-hidden",
+        "note-secret",
+        "secret-1",
+        "secret-2",
+        "secret-3",
+        "kakao-group-01",
+        "kakao-chaewon-01",
+        "kakao-yunjin-01",
+        "kakao-eunchae-01",
+        "kakao-sakura-23"
+      ],
+      "steps": [
+        {
+          "event": "read",
+          "target": "kakao-sakura-01"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-02"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-03"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-04"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-05"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-06"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-07"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-08"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-09"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-10"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-11"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-12"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-13"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-14"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-15"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-16"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-17"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-18"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-19"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-20"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-21"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-22"
+        },
+        {
+          "event": "read",
+          "target": "photo-hidden"
+        },
+        {
+          "event": "read",
+          "target": "note-secret",
+          "password": "0319"
+        },
+        {
+          "event": "read",
+          "target": "secret-1",
+          "password": "0319"
+        },
+        {
+          "event": "read",
+          "target": "secret-2",
+          "password": "0319"
+        },
+        {
+          "event": "read",
+          "target": "secret-3",
+          "password": "0319"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "read",
+          "target": "kakao-group-01"
+        },
+        {
+          "event": "read",
+          "target": "kakao-group-02"
+        },
+        {
+          "event": "read",
+          "target": "kakao-group-03"
+        },
+        {
+          "event": "read",
+          "target": "kakao-group-04"
+        },
+        {
+          "event": "read",
+          "target": "kakao-group-05"
+        },
+        {
+          "event": "read",
+          "target": "kakao-chaewon-01"
+        },
+        {
+          "event": "read",
+          "target": "kakao-chaewon-02"
+        },
+        {
+          "event": "read",
+          "target": "kakao-chaewon-03"
+        },
+        {
+          "event": "read",
+          "target": "kakao-chaewon-04"
+        },
+        {
+          "event": "read",
+          "target": "kakao-chaewon-05"
+        },
+        {
+          "event": "read",
+          "target": "kakao-chaewon-06"
+        },
+        {
+          "event": "read",
+          "target": "kakao-yunjin-01"
+        },
+        {
+          "event": "read",
+          "target": "kakao-yunjin-02"
+        },
+        {
+          "event": "read",
+          "target": "kakao-yunjin-03"
+        },
+        {
+          "event": "read",
+          "target": "kakao-yunjin-04"
+        },
+        {
+          "event": "read",
+          "target": "kakao-yunjin-05"
+        },
+        {
+          "event": "read",
+          "target": "kakao-yunjin-06"
+        },
+        {
+          "event": "read",
+          "target": "kakao-eunchae-01"
+        },
+        {
+          "event": "read",
+          "target": "kakao-eunchae-02"
+        },
+        {
+          "event": "read",
+          "target": "kakao-eunchae-03"
+        },
+        {
+          "event": "read",
+          "target": "kakao-eunchae-04"
+        },
+        {
+          "event": "read",
+          "target": "kakao-eunchae-05"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-23"
+        },
+        {
+          "choose": "return-quiet"
+        }
+      ]
+    },
+    {
+      "name": "leave-at-door",
+      "ending": "留在门口：你把手机放在宿舍门口，等一叶自己回来取。",
+      "expectUnlocked": [
+        "photo-hidden",
+        "note-secret",
+        "secret-1",
+        "secret-2",
+        "secret-3",
+        "kakao-group-01",
+        "kakao-chaewon-01",
+        "kakao-yunjin-01",
+        "kakao-eunchae-01",
+        "kakao-sakura-23"
+      ],
+      "steps": [
+        {
+          "event": "read",
+          "target": "kakao-sakura-01"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-02"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-03"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-04"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-05"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-06"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-07"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-08"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-09"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-10"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-11"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-12"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-13"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-14"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-15"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-16"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-17"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-18"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-19"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-20"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-21"
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-22"
+        },
+        {
+          "event": "read",
+          "target": "photo-hidden"
+        },
+        {
+          "event": "read",
+          "target": "note-secret",
+          "password": "0319"
+        },
+        {
+          "event": "read",
+          "target": "secret-1",
+          "password": "0319"
+        },
+        {
+          "event": "read",
+          "target": "secret-2",
+          "password": "0319"
+        },
+        {
+          "event": "read",
+          "target": "secret-3",
+          "password": "0319"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "read",
+          "target": "kakao-group-01"
+        },
+        {
+          "event": "read",
+          "target": "kakao-group-02"
+        },
+        {
+          "event": "read",
+          "target": "kakao-group-03"
+        },
+        {
+          "event": "read",
+          "target": "kakao-group-04"
+        },
+        {
+          "event": "read",
+          "target": "kakao-group-05"
+        },
+        {
+          "event": "read",
+          "target": "kakao-chaewon-01"
+        },
+        {
+          "event": "read",
+          "target": "kakao-chaewon-02"
+        },
+        {
+          "event": "read",
+          "target": "kakao-chaewon-03"
+        },
+        {
+          "event": "read",
+          "target": "kakao-chaewon-04"
+        },
+        {
+          "event": "read",
+          "target": "kakao-chaewon-05"
+        },
+        {
+          "event": "read",
+          "target": "kakao-chaewon-06"
+        },
+        {
+          "event": "read",
+          "target": "kakao-yunjin-01"
+        },
+        {
+          "event": "read",
+          "target": "kakao-yunjin-02"
+        },
+        {
+          "event": "read",
+          "target": "kakao-yunjin-03"
+        },
+        {
+          "event": "read",
+          "target": "kakao-yunjin-04"
+        },
+        {
+          "event": "read",
+          "target": "kakao-yunjin-05"
+        },
+        {
+          "event": "read",
+          "target": "kakao-yunjin-06"
+        },
+        {
+          "event": "read",
+          "target": "kakao-eunchae-01"
+        },
+        {
+          "event": "read",
+          "target": "kakao-eunchae-02"
+        },
+        {
+          "event": "read",
+          "target": "kakao-eunchae-03"
+        },
+        {
+          "event": "read",
+          "target": "kakao-eunchae-04"
+        },
+        {
+          "event": "read",
+          "target": "kakao-eunchae-05"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "read",
+          "target": "kakao-sakura-23"
+        },
+        {
+          "choose": "leave-at-door"
+        }
+      ]
+    }
+  ],
+  "title": "练习室的灯还亮着"
 }
