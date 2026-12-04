@@ -390,6 +390,83 @@
     ],
     "instagram": [
       {
+        "id": "public-insta-1",
+        "title": "@kazuha_night_._ · 练习室的合影",
+        "body": "오늘도 연습실 불이 켜져 있어요. 마지막까지 함께한 우리, 오늘도 수고했어요.\n（中文：今天练习室的灯也亮着。和大家一起练到最后，今天也辛苦了。）",
+        "sender": "@kazuha_night_._",
+        "kind": "post",
+        "time": "2026-12-04 18:30",
+        "meta": {
+          "account": "kazuha_night_._"
+        }
+      },
+      {
+        "id": "public-insta-2",
+        "title": "@kazuha_night_._ · 宿舍晚饭",
+        "body": "숙소 저녁은 김치찌개! 다섯 명의 밥그릇이 나란히 놓여 있어요. 내일은 녹음, 일찍 자야겠어요.\n（中文：宿舍晚饭是泡菜汤！五个人的碗整齐地摆在一起。明天要录音，得早点睡了。）",
+        "sender": "@kazuha_night_._",
+        "kind": "post",
+        "time": "2026-12-04 19:45",
+        "meta": {
+          "account": "kazuha_night_._"
+        }
+      },
+      {
+        "id": "public-insta-3",
+        "title": "@kazuha_night_._ · 夜里想写点东西",
+        "body": "연습이 끝나고 불이 켜진 연습실을 보면, 밤에 뭔가 쓰고 싶어져요. 아직은 비밀이에요.\n（中文：练完看到灯还亮着的练习室，晚上就总想写点什么。暂时还是秘密。）",
+        "sender": "@kazuha_night_._",
+        "kind": "post",
+        "time": "2026-12-04 21:00",
+        "meta": {
+          "account": "kazuha_night_._"
+        }
+      },
+      {
+        "id": "public-insta-sakura",
+        "title": "@saku._.moon39 · 今天也一起努力了",
+        "body": "今日も、みんなで頑張ったね。お疲れ様。\n（中文：今天也和大家一起努力了。辛苦了。）",
+        "sender": "@saku._.moon39",
+        "kind": "post",
+        "time": "2026-12-04 17:20",
+        "meta": {
+          "account": "saku._.moon39"
+        }
+      },
+      {
+        "id": "public-insta-chaewon",
+        "title": "@chae._.wonnie_ · 练习后的零食时间",
+        "body": "연습 끝나고 간식 타임! 오늘은 내가 이겼어요~\n（中文：练习结束吃零食时间！今天是我赢了~）",
+        "sender": "@chae._.wonnie_",
+        "kind": "post",
+        "time": "2026-12-04 18:05",
+        "meta": {
+          "account": "chae._.wonnie_"
+        }
+      },
+      {
+        "id": "public-insta-yunjin",
+        "title": "@yun._.jinnie_ · 今天我们最棒",
+        "body": "오늘도 우리 최고였어요!! ✨ 내일도 화이팅! 💪🌸\n（中文：今天我们也是最棒的！！✨ 明天也要加油！💪🌸）",
+        "sender": "@yun._.jinnie_",
+        "kind": "post",
+        "time": "2026-12-04 20:10",
+        "meta": {
+          "account": "yun._.jinnie_"
+        }
+      },
+      {
+        "id": "public-insta-eunchae",
+        "title": "@eun._.chae__ · 宿舍晚饭",
+        "body": "숙소에서 다 같이 저녁 먹었어요! 언니들이 너무 좋아요~\n（中文：在宿舍和大家一起吃了晚饭！姐姐们太好了~）",
+        "sender": "@eun._.chae__",
+        "kind": "post",
+        "time": "2026-12-04 20:40",
+        "meta": {
+          "account": "eun._.chae__"
+        }
+      },
+      {
         "body": "練習室の灯は、まだついている。彼女の背中と、水筒と、毛布。今日も、最後まで。\n（中文：练习室的灯还亮着。她的背影、水杯和毛毯。今天也是，练到最后。）",
         "hidden": true,
         "id": "secret-1",
@@ -1326,7 +1403,7 @@
     "time": "21:41",
     "wallpaper": "snow"
   },
-  "revision": 2,
+  "revision": 4,
   "scriptVersion": 1,
   "tests": [
     {
