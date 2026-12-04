@@ -751,6 +751,17 @@ svg {
     #b7bfa9
   );
 }
+.wallpaper-snow {
+  background: #1b2340 url("/wallpaper-snow.jpg") center/cover no-repeat;
+}
+.wallpaper-snow .wallpaper-orb {
+  display: none;
+}
+.wallpaper-snow:not(.in-app) .status-bar,
+.wallpaper-snow .app-name {
+  color: white;
+  text-shadow: 0 1px 3px #0005;
+}
 .wallpaper-orb {
   position: absolute;
   pointer-events: none;
