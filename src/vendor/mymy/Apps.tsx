@@ -288,8 +288,8 @@ export function MymyInstagram(p: SkinProps) {
   const posts = p.items.filter(
       (i) => i.folder !== "私信" && i.meta.story !== "true",
     ),
-    homePosts = posts.filter((i) => i.sender !== "まだ明かり"),
-    altPosts = posts.filter((i) => i.sender === "まだ明かり"),
+    homePosts = posts.filter((i) => i.sender !== "xk29fm71"),
+    altPosts = posts.filter((i) => i.sender === "xk29fm71"),
     stories = p.items.filter((i) => i.meta.story === "true"),
     dms = p.items.filter((i) => i.folder === "私信"),
     active = stories[story - 1];
@@ -439,7 +439,7 @@ export function MymyInstagram(p: SkinProps) {
           {!selected && tab === "个人主页" && (
             <>
               <div className="pf">
-                <Avatar name={p.owner || "机主"} />
+                <Avatar name="xk29fm71" />
                 <div className="ps">
                   <div>
                     <b>{altPosts.length}</b>
@@ -455,7 +455,7 @@ export function MymyInstagram(p: SkinProps) {
                   </div>
                 </div>
               </div>
-              <p className="pn">{p.owner}</p>
+              <p className="pn">xk29fm71</p>
               <div className="ptab">
                 <div className="on">
                   <Grid />
@@ -655,13 +655,13 @@ export function MymyX(p: SkinProps) {
         <div className="kzxfd">
           {tab === "我的" && (
             <p>
-              <b>まだ明かり</b> <small>3 帖子 · 小号日记</small>
+              <b>xk29fm71</b> <small>3 帖子 · 小号日记</small>
             </p>
           )}
           {p.items
             .filter(
               (i) =>
-                (tab !== "我的" || i.sender === "まだ明かり") &&
+                (tab !== "我的" || i.sender === "xk29fm71") &&
                 (i.title + i.body).includes(query),
             )
             .map((i) => (
