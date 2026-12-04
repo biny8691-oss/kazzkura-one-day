@@ -21,7 +21,6 @@ import {
   User,
   Bell,
   X,
-  Smile,
   Menu,
   Compass,
 } from "lucide-react";
@@ -63,8 +62,7 @@ function Back({ onClick }: { onClick: () => void }) {
 }
 export function MymyKakao(p: SkinProps) {
   const [tab, setTab] = useSkinState<string>(p, "mymyTab", "聊天"),
-    [sent, setSent] = useSkinState<string[]>(p, "mymyKktSent", []),
-    [draft, setDraft] = useState(""),
+    [sent] = useSkinState<string[]>(p, "mymyKktSent", []),
     [query, setQuery] = useState(""),
     [menu, setMenu] = useState(false);
   const list = grouped(p.items),
@@ -155,46 +153,9 @@ export function MymyKakao(p: SkinProps) {
             })}
             {!messages.length && <Blank />}
           </div>
-          <form
-            className="kzinp"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (draft.trim()) {
-                setSent([
-                  ...sent,
-                  JSON.stringify([
-                    p.thread,
-                    draft.trim(),
-                    p.virtualTime || "09:41",
-                  ]),
-                ]);
-                setDraft("");
-              }
-            }}
-          >
-            <button
-              type="button"
-              aria-label="添加聊天内容"
-              onClick={() => (p.creator ? p.onAdd() : setMenu(!menu))}
-            >
-              <Plus size={21} />
-            </button>
-            <input
-              aria-label="KKT消息"
-              placeholder="输入消息"
-              value={draft}
-              maxLength={2000}
-              onChange={(e) => setDraft(e.target.value)}
-            />
-            <Smile size={22} />
-            <button
-              className={draft.trim() ? "go" : ""}
-              aria-label="发送KKT消息"
-              disabled={!draft.trim()}
-            >
-              ↑
-            </button>
-          </form>
+          <div className="kzinp">
+            <span>点一下上一条消息，继续聊</span>
+          </div>
           {menu && (
             <div className="mymy-local-menu">
               <strong>{p.thread}</strong>
@@ -327,6 +288,8 @@ export function MymyInstagram(p: SkinProps) {
   const posts = p.items.filter(
       (i) => i.folder !== "私信" && i.meta.story !== "true",
     ),
+    homePosts = posts.filter((i) => i.sender !== "まだ明かり"),
+    altPosts = posts.filter((i) => i.sender === "まだ明かり"),
     stories = p.items.filter((i) => i.meta.story === "true"),
     dms = p.items.filter((i) => i.folder === "私信"),
     active = stories[story - 1];
@@ -469,8 +432,8 @@ export function MymyInstagram(p: SkinProps) {
                   </button>
                 ))}
               </div>
-              {posts.map(post)}
-              {!posts.length && <Blank />}
+              {homePosts.map(post)}
+              {!homePosts.length && <Blank />}
             </>
           )}
           {!selected && tab === "个人主页" && (
@@ -479,7 +442,7 @@ export function MymyInstagram(p: SkinProps) {
                 <Avatar name={p.owner || "机主"} />
                 <div className="ps">
                   <div>
-                    <b>{posts.length}</b>
+                    <b>{altPosts.length}</b>
                     <small>帖子</small>
                   </div>
                   <div>
@@ -499,7 +462,7 @@ export function MymyInstagram(p: SkinProps) {
                 </div>
               </div>
               <div className="pg2">
-                {posts.map((i) => (
+                {altPosts.map((i) => (
                   <button key={i.id} onClick={() => openPost(i)}>
                     <Media item={i} />
                   </button>
@@ -530,7 +493,7 @@ export function MymyInstagram(p: SkinProps) {
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
               />
-              {posts
+              {homePosts
                 .filter((i) => (i.title + i.body + i.sender).includes(draft))
                 .map(post)}
             </>
@@ -670,7 +633,7 @@ export function MymyX(p: SkinProps) {
           </button>
         </header>
         <div className="kzxtb">
-          {["为你推荐", "正在关注", "添加 +", "时间"].map((t) => (
+          {["为你推荐", "正在关注", "添加 +", "时间", "我的"].map((t) => (
             <button
               className={t === tab ? "on" : ""}
               key={t}
@@ -690,8 +653,17 @@ export function MymyX(p: SkinProps) {
           />
         )}
         <div className="kzxfd">
+          {tab === "我的" && (
+            <p>
+              <b>まだ明かり</b> <small>3 帖子 · 小号日记</small>
+            </p>
+          )}
           {p.items
-            .filter((i) => (i.title + i.body).includes(query))
+            .filter(
+              (i) =>
+                (tab !== "我的" || i.sender === "まだ明かり") &&
+                (i.title + i.body).includes(query),
+            )
             .map((i) => (
               <article className="kzxt" key={i.id}>
                 <Avatar name={i.sender} src={i.avatar} />
