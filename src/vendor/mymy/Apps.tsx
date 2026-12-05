@@ -1,7 +1,7 @@
 /* React/data adapters for dudwo5/Mymy UI templates: kt/ktn/KHD/bub,
  * igHome/igProfile/igDM/igSheet, xHome. See NOTICE.txt for permission.
  * Author content, DOM globals, timers and media dependencies are excluded. */
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   Search,
@@ -47,6 +47,14 @@ export function messageRun(items: Item[], index: number) {
       previous.sender !== m.sender,
     last: !next || next.outgoing !== m.outgoing || next.sender !== m.sender,
   };
+}
+const WEEKDAYS = ["日", "一", "二", "三", "四", "五", "六"];
+// "2026-12-05 12:00" -> "2026年12月5日 星期六"; other formats -> null.
+function chatDateLabel(time: string): string | null {
+  const m = time.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return null;
+  const wd = WEEKDAYS[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()];
+  return `${+m[1]}年${+m[2]}月${+m[3]}日 星期${wd}`;
 }
 const read = (p: SkinProps, i: Item) =>
   p.creator || i.password ? p.onItem(i) : p.onRead(i.id);
@@ -115,15 +123,19 @@ export function MymyKakao(p: SkinProps) {
           <div className="msgs kk" ref={scroll}>
             {messages.map((m, i) => {
               const run = messageRun(messages, i);
+              const prev = messages[i - 1];
+              const newDay = !prev || prev.time.slice(0, 10) !== m.time.slice(0, 10);
+              const dateLabel = newDay ? chatDateLabel(m.time) : null;
               return (
-                <div
-                  key={m.id}
-                  className={
-                    "kzm " +
-                    (m.outgoing ? "kzmy" : "kzot") +
-                    (run.first ? " first" : "")
-                  }
-                >
+                <Fragment key={m.id}>
+                  {dateLabel && <div className="kzdate">{dateLabel}</div>}
+                  <div
+                    className={
+                      "kzm " +
+                      (m.outgoing ? "kzmy" : "kzot") +
+                      (run.first ? " first" : "")
+                    }
+                  >
                   {!m.outgoing && run.first && (
                     <>
                       <div className="kzmav">
@@ -148,7 +160,8 @@ export function MymyKakao(p: SkinProps) {
                   {!m.outgoing && run.last && (
                     <span className="kzt">{m.time.slice(-5)}</span>
                   )}
-                </div>
+                  </div>
+                </Fragment>
               );
             })}
             {!messages.length && <Blank />}
@@ -233,13 +246,6 @@ export function MymyKakao(p: SkinProps) {
                     <Avatar name={last.sender || g.title} src={last.avatar} />
                     <span className="kzkn">
                       <b>{g.title}</b>
-                      <small>{tab === "好友" ? last.sender : last.body}</small>
-                    </span>
-                    <span className="kzkmt">
-                      {last.time.slice(-5)}
-                      {last.meta.unread && (
-                        <i className="kzkbd">{last.meta.unread}</i>
-                      )}
                     </span>
                   </button>
                 );
@@ -601,7 +607,7 @@ export function MymyInstagram(p: SkinProps) {
   );
 }
 export function MymyX(p: SkinProps) {
-  const [dark, setDark] = useSkinState<boolean>(p, "x-dark", true);
+  const [dark, setDark] = useSkinState<boolean>(p, "x-dark", false);
   const [tab, setTab] = useSkinState<string>(p, "mymyTab", "推荐"),
     [likes, setLikes] = useSkinState<string[]>(p, "mymyXLikes", []),
     [reposts, setReposts] = useSkinState<string[]>(p, "mymyXReposts", []),
@@ -716,7 +722,7 @@ export function MymyX(p: SkinProps) {
         <div className="kzxfd">
           {tab === "我的" && (
             <p>
-              <b>xk29fm71</b> <small>8 帖子 · 小号日记</small>
+              <b>xk29fm71</b> <small>6 帖子 · 小号日记</small>
             </p>
           )}
           {p.items
