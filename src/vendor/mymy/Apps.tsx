@@ -607,6 +607,67 @@ export function MymyX(p: SkinProps) {
     [reposts, setReposts] = useSkinState<string[]>(p, "mymyXReposts", []),
     [marks, setMarks] = useSkinState<string[]>(p, "mymyXMarks", []),
     [query, setQuery] = useState("");
+  // Dwell counting for the round gate: a fan post counts once after staying
+  // visible on screen for about 1 second. Fast scrolling past does not count,
+  // liking does not count, and alt posts (sender xk29fm71) never count.
+  // The engine itself only advances the count once per distinct post, so a
+  // repeat dwell or a tap on the same post cannot count twice.
+  const [dwelled, setDwelled] = useSkinState<string[]>(p, "mymyXDwelled", []);
+  const dwelledRef = useRef(dwelled);
+  dwelledRef.current = dwelled;
+  const propsRef = useRef(p);
+  propsRef.current = p;
+  const setDwelledRef = useRef(setDwelled);
+  setDwelledRef.current = setDwelled;
+  const dwellTimers = useRef(
+    new Map<string, { timer: number; el: HTMLElement }>(),
+  );
+  const [dwellObserver] = useState<IntersectionObserver | null>(() => {
+    if (typeof IntersectionObserver === "undefined") return null;
+    return new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const el = entry.target as HTMLElement;
+          const id = el.dataset.postId;
+          if (!id) continue;
+          if (entry.isIntersecting) {
+            if (dwelledRef.current.includes(id) || dwellTimers.current.has(id))
+              continue;
+            dwellTimers.current.set(id, {
+              el,
+              timer: window.setTimeout(() => {
+                dwellTimers.current.delete(id);
+                if (!el.isConnected || dwelledRef.current.includes(id)) return;
+                const item = propsRef.current.items.find((x) => x.id === id);
+                if (!item || item.sender === "xk29fm71") return;
+                const next = [...dwelledRef.current, id];
+                dwelledRef.current = next;
+                setDwelledRef.current(next);
+                read(propsRef.current, item);
+              }, 1000),
+            });
+          } else {
+            const pending = dwellTimers.current.get(id);
+            if (pending !== undefined) {
+              window.clearTimeout(pending.timer);
+              dwellTimers.current.delete(id);
+            }
+          }
+        }
+      },
+      { threshold: 0.5 },
+    );
+  });
+  useEffect(
+    () => () => {
+      dwellObserver?.disconnect();
+      dwellTimers.current.forEach((pending) =>
+        window.clearTimeout(pending.timer),
+      );
+      dwellTimers.current.clear();
+    },
+    [dwellObserver],
+  );
   const isLiked = (id: string) =>
     typeof p.ui?.["liked-" + id] === "boolean"
       ? Boolean(p.ui["liked-" + id])
@@ -655,7 +716,7 @@ export function MymyX(p: SkinProps) {
         <div className="kzxfd">
           {tab === "我的" && (
             <p>
-              <b>xk29fm71</b> <small>3 帖子 · 小号日记</small>
+              <b>xk29fm71</b> <small>8 帖子 · 小号日记</small>
             </p>
           )}
           {p.items
@@ -665,7 +726,14 @@ export function MymyX(p: SkinProps) {
                 (i.title + i.body).includes(query),
             )
             .map((i) => (
-              <article className="kzxt" key={i.id}>
+              <article
+                className="kzxt"
+                key={i.id}
+                data-post-id={i.id}
+                ref={(el) => {
+                  if (el) dwellObserver?.observe(el);
+                }}
+              >
                 <Avatar name={i.sender} src={i.avatar} />
                 <div className="kzxb">
                   <div className="kzxn">
