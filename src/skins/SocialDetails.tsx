@@ -108,7 +108,7 @@ export function SocialDetail(p: {
         (weibo
           ? "weibo-post-detail"
           : "x-post-detail" +
-            (p.ui?.["x-dark"] !== false ? " x-reference-dark" : ""))
+            (p.ui?.["x-dark"] === true ? " x-reference-dark" : ""))
       }
     >
       <header className="post-detail-nav">

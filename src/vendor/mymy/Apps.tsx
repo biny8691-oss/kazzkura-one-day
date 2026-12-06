@@ -58,6 +58,40 @@ function chatDateLabel(time: string): string | null {
 }
 const read = (p: SkinProps, i: Item) =>
   p.creator || i.password ? p.onItem(i) : p.onRead(i.id);
+// App-level dwell for the round gate (rev 22): while the player stays in this
+// app, accumulate time; every 5 s of cumulative browsing report one chunk via
+// onUi("dwell5s", n). The story routes each chunk to the current round's
+// browse variable (dwell-ins-rN / dwell-x-rN nodes), so a chunk only counts
+// for the round it happens in — binge-browsing in round 1 cannot pass later
+// rounds. Leaving the app pauses the timer (the interval is cleared on
+// unmount); the leftover under 5 s is saved to ui dwellMs so the next visit
+// resumes instead of restarting.
+function useAppDwell(p: SkinProps) {
+  const accRef = useRef(0);
+  const chunksRef = useRef(0);
+  const propsRef = useRef(p);
+  propsRef.current = p;
+  useEffect(() => {
+    const ui = propsRef.current.ui;
+    const ms = typeof ui?.["dwellMs"] === "number" ? ui["dwellMs"] : 0;
+    const ch = typeof ui?.["dwell5s"] === "number" ? ui["dwell5s"] : 0;
+    accRef.current = Math.max(ms, ch * 5000);
+    chunksRef.current = Math.floor(accRef.current / 5000);
+    const t = window.setInterval(() => {
+      accRef.current += 1000;
+      const n = Math.floor(accRef.current / 5000);
+      if (n > chunksRef.current) {
+        chunksRef.current = n;
+        propsRef.current.onUi?.("dwell5s", n);
+        propsRef.current.onUi?.("dwellMs", accRef.current);
+      }
+    }, 1000);
+    return () => {
+      window.clearInterval(t);
+      propsRef.current.onUi?.("dwellMs", accRef.current);
+    };
+  }, []);
+}
 function Blank() {
   return <p className="mymy-empty">暂无内容</p>;
 }
@@ -281,6 +315,7 @@ export function MymyKakao(p: SkinProps) {
   );
 }
 export function MymyInstagram(p: SkinProps) {
+  useAppDwell(p);
   const [tab, setTab] = useSkinState<string>(p, "mymyTab", "主页"),
     [liked, setLiked] = useSkinState<string[]>(p, "mymyLiked", []),
     [saved, setSaved] = useSkinState<string[]>(p, "mymySaved", []),
@@ -607,6 +642,7 @@ export function MymyInstagram(p: SkinProps) {
   );
 }
 export function MymyX(p: SkinProps) {
+  useAppDwell(p);
   const [dark, setDark] = useSkinState<boolean>(p, "x-dark", false);
   const [tab, setTab] = useSkinState<string>(p, "mymyTab", "推荐"),
     [likes, setLikes] = useSkinState<string[]>(p, "mymyXLikes", []),
