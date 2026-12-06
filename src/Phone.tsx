@@ -100,6 +100,10 @@ export function AppIcon({
     </span>
   );
 }
+// 闲置提醒：2 分钟（120 秒）没有任何操作，就派发 ui:idle:120s 事件，
+// 故事里的 idle-nudge 节点接住它，弹一条邮箱规则提醒（每轮最多一次，
+// 只在当前轮次还没过关时弹）。用户可以改这个数字。
+const IDLE_NUDGE_MS = 120_000;
 type PhoneProps = Omit<Parameters<typeof PhoneRuntime>[0], "deviceLayout">;
 export function Phone(props: PhoneProps) {
   const deviceLayout = useDeviceLayout(props.work, props.creator);
@@ -142,6 +146,8 @@ function PhoneRuntime({
   const appSnapshots = useRef(new Map<string, HTMLElement>());
   const [banner, setBanner] = useState("");
   const noticesSeen = useRef(0);
+  const lastActiveRef = useRef(Date.now());
+  const idleSentRef = useRef(false);
   const [contextApp, setContextApp] = useState("");
   const [deviceScale, setDeviceScale] = useState(0.84);
   const shell = useRef<HTMLDivElement>(null);
@@ -240,9 +246,29 @@ function PhoneRuntime({
         Math.floor((next.elapsedMs ?? 0) / 5000) !==
           Math.floor((previous.elapsedMs ?? 0) / 5000);
       if (changed) update(next);
+      if (
+        !creator &&
+        !idleSentRef.current &&
+        Date.now() - lastActiveRef.current >= IDLE_NUDGE_MS
+      ) {
+        idleSentRef.current = true;
+        update(dispatch(work, runtimeRef.current, "variable", "ui:idle:120s"));
+      }
     }, 1000);
     return () => clearInterval(interval);
   }, [creator, ready, work.id, work.updatedAt]);
+  useEffect(() => {
+    const markActive = () => {
+      lastActiveRef.current = Date.now();
+      idleSentRef.current = false;
+    };
+    window.addEventListener("pointerdown", markActive);
+    window.addEventListener("keydown", markActive);
+    return () => {
+      window.removeEventListener("pointerdown", markActive);
+      window.removeEventListener("keydown", markActive);
+    };
+  }, []);
   const event = (event: string, target: string) => {
     if (!creator) update(dispatch(work, runtimeRef.current, event, target));
   };
@@ -555,11 +581,10 @@ function PhoneRuntime({
                     <SystemNotifications
                       notices={s.notifications}
                       apps={work.apps}
-                      onOpen={() => {
+                      onOpen={(appId) => {
                         setPanel("");
                         if (locked) beginUnlock();
-                        else if (installedApps.some((a) => a.id === "messages"))
-                          open("messages");
+                        else open(appId);
                       }}
                       onDismiss={dismissNotice}
                     />
