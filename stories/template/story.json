@@ -4059,11 +4059,6 @@
     {
       "actions": [
         {
-          "key": "kakao-sakura-43",
-          "type": "unlock",
-          "value": true
-        },
-        {
           "key": "kakao-eunchae-11",
           "type": "unlock",
           "value": true
@@ -4072,11 +4067,6 @@
           "key": "",
           "type": "notification",
           "value": "KakaoTalk：恩採发来一条消息"
-        },
-        {
-          "key": "",
-          "type": "notification",
-          "value": "KakaoTalk：咲良发来一条消息"
         }
       ],
       "event": "read",
@@ -4786,6 +4776,25 @@
     {
       "actions": [
         {
+          "key": "kakao-sakura-43",
+          "type": "unlock",
+          "value": true
+        },
+        {
+          "key": "",
+          "type": "notification",
+          "value": "KakaoTalk：咲良发来一条消息"
+        }
+      ],
+      "event": "read",
+      "id": "unlock-kakao-eunchae-15",
+      "label": "读了 kakao-eunchae-15",
+      "target": "kakao-eunchae-15",
+      "type": "event"
+    },
+    {
+      "actions": [
+        {
           "key": "kakao-manager-02",
           "type": "unlock",
           "value": true
@@ -5157,7 +5166,7 @@
     "time": "21:41",
     "wallpaper": "snow"
   },
-  "revision": 26,
+  "revision": 27,
   "scriptVersion": 1,
   "tests": [
     {
