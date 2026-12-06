@@ -754,6 +754,14 @@ svg {
 .wallpaper-snow {
   background: #1b2340 url("/wallpaper-snow.jpg") center/cover no-repeat;
 }
+.wallpaper-sakura {
+  background: #e8e2d5 url("/wallpaper-sakura.jpg") center/cover no-repeat;
+}
+.wallpaper-sakura:not(.in-app) .status-bar,
+.wallpaper-sakura .app-name {
+  color: #243024;
+  text-shadow: 0 1px 3px #ffffff88;
+}
 .wallpaper-snow .wallpaper-orb {
   display: none;
 }
