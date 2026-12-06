@@ -99,23 +99,36 @@ export function PhoneSkin(p: Props) {
         ) : (
           <>
             <SearchBox value={q} set={setQ} />
-            {list.map((i) => (
-              <button
-                className={`call-row ${meta(i, "status") === "未接" ? "missed" : ""}`}
-                key={i.id}
-                onClick={() => p.onItem(i)}
-              >
-                <Phone size={17} />
-                <span>
-                  <strong>{i.title}</strong>
-                  <small>
-                    {meta(i, "number", i.sender)} ·{" "}
-                    {meta(i, "status", "通话记录")}
-                  </small>
-                </span>
-                <time>{i.time.slice(5, 10)}</time>
-              </button>
-            ))}
+            {list.map((i) =>
+              tab === "通讯录" ? (
+                <button
+                  className="catalog-row"
+                  key={i.id}
+                  onClick={() => p.onItem(i)}
+                >
+                  <Avatar name={i.title} />
+                  <span>
+                    <strong>{i.title}</strong>
+                  </span>
+                </button>
+              ) : (
+                <button
+                  className={`call-row ${meta(i, "status") === "未接" ? "missed" : ""}`}
+                  key={i.id}
+                  onClick={() => p.onItem(i)}
+                >
+                  <Phone size={17} />
+                  <span>
+                    <strong>{i.title}</strong>
+                    <small>
+                      {meta(i, "number", i.sender)} ·{" "}
+                      {meta(i, "status", "通话记录")}
+                    </small>
+                  </span>
+                  <time>{i.time.slice(5, 10)}</time>
+                </button>
+              ),
+            )}
             <Empty items={list} />
           </>
         )}
@@ -158,7 +171,6 @@ export function ContactsSkin(p: Props) {
           <Avatar name={p.owner ?? "我"} />
           <span>
             <strong>{p.owner ?? "我的名片"}</strong>
-            <small>我的名片</small>
           </span>
         </button>
         {groupItems(items, "所有联系人").map((g) => (
@@ -168,12 +180,16 @@ export function ContactsSkin(p: Props) {
               .filter((i) => (i.folder || "所有联系人") === g)
               .sort((a, b) => a.title.localeCompare(b.title, "zh-CN"))
               .map((i) => (
-                <Row
+                <button
+                  className="catalog-row"
                   key={i.id}
-                  item={i}
-                  onItem={p.onItem}
-                  leading={<Avatar name={i.title} />}
-                />
+                  onClick={() => p.onItem(i)}
+                >
+                  <Avatar name={i.title} />
+                  <span>
+                    <strong>{i.title}</strong>
+                  </span>
+                </button>
               ))}
           </section>
         ))}
