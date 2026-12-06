@@ -351,6 +351,40 @@ function PhoneRuntime({
   }, [s.notifications.length, locked, work.phone.notifications, banner, panel]);
   // Clear any pending banner timer on unmount.
   useEffect(() => () => clearTimeout(bannerTimer.current), []);
+  // After the ending, the player gets 2 minutes of free exploration, then
+  // the phone powers off (black screen). The timer is real time from the
+  // moment the ending is reached, not idle time: it keeps running even
+  // while the player keeps browsing. Nothing blocks the player during
+  // those 2 minutes; the black screen appears only when the timer fires.
+  // If the page reloads after the ending, the 2 minutes restart from load.
+  const SHUTDOWN_AFTER_ENDING_MS = 120_000;
+  const [poweredOff, setPoweredOff] = useState(false);
+  const shutdownTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined,
+  );
+  useEffect(() => {
+    if (creator) return;
+    if (s.endings.length === 0) {
+      clearTimeout(shutdownTimer.current);
+      return;
+    }
+    if (poweredOff) return;
+    clearTimeout(shutdownTimer.current);
+    shutdownTimer.current = setTimeout(
+      () => setPoweredOff(true),
+      SHUTDOWN_AFTER_ENDING_MS,
+    );
+    return () => clearTimeout(shutdownTimer.current);
+  }, [s.endings.length, creator, poweredOff]);
+  // Clear any pending shutdown timer on unmount.
+  useEffect(() => () => clearTimeout(shutdownTimer.current), []);
+  const restartAfterShutdown = () => {
+    clearTimeout(shutdownTimer.current);
+    setPoweredOff(false);
+    update(dispatch(work, initialRuntime(work), "start"));
+    setApp("");
+    setLocked(true);
+  };
   const dismissNotice = (index: number) =>
     update({
       ...runtimeRef.current,
@@ -640,21 +674,13 @@ function PhoneRuntime({
               ))}
             </div>
           )}
-          {!creator && s.endings.length > 0 && !locked && (
-            <div className="story-overlay ending">
-              <span className="eyebrow">ENDING · {s.endings.length}</span>
-              <h2>故事在这里停泊。</h2>
-              <p>{s.endings[s.endings.length - 1]}</p>
-              <button
-                onClick={() => {
-                  update(dispatch(work, initialRuntime(work), "start"));
-                  setApp("");
-                  setLocked(true);
-                }}
-              >
-                重新开始
-              </button>
-            </div>
+          {!creator && poweredOff && (
+            <div
+              className="phone-powered-off"
+              role="button"
+              aria-label="重新开机"
+              onClick={restartAfterShutdown}
+            />
           )}
           {!creator && s.incomingCall && (
             <div className="incoming-call-screen">
