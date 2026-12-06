@@ -41,6 +41,9 @@ export type SkinProps = {
   name: string;
   items: Item[];
   creator: boolean;
+  // IDs the player has already read (runtime state.read). Skins use it for
+  // unread badges; items themselves do not carry a live read flag.
+  readIds?: string[];
   onRead: (id: string) => void;
   onItem: (i: Item) => void;
   onAdd: () => void;
