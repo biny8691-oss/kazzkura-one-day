@@ -146,6 +146,10 @@ function PhoneRuntime({
   const appSnapshots = useRef(new Map<string, HTMLElement>());
   const [banner, setBanner] = useState("");
   const noticesSeen = useRef(0);
+  const bannerQueue = useRef<string[]>([]);
+  const bannerTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined,
+  );
   const lastActiveRef = useRef(Date.now());
   const idleSentRef = useRef(false);
   const [contextApp, setContextApp] = useState("");
@@ -318,16 +322,35 @@ function PhoneRuntime({
   }, [app, work.apps]);
   const displayTime = creator ? work.phone.time : s.time || work.phone.time;
   const plugin = getApp(app);
+  // Banner queue: when several notifications arrive at once while the phone
+  // is unlocked, show them one at a time in arrival order instead of only
+  // the last one. New arrivals append to the queue; nothing is dropped.
+  // The queue pauses while the notification center is open.
   useEffect(() => {
     const count = s.notifications.length;
-    if (!locked && work.phone.notifications && count > noticesSeen.current) {
-      setBanner(s.notifications.at(-1) || "");
-      const timer = setTimeout(() => setBanner(""), 4500);
+    if (count < noticesSeen.current) {
+      // Notifications were dismissed in the notification center; the ones
+      // that remain were already queued, so do not enqueue them again.
       noticesSeen.current = count;
-      return () => clearTimeout(timer);
+    } else if (
+      !locked &&
+      work.phone.notifications &&
+      count > noticesSeen.current
+    ) {
+      bannerQueue.current.push(...s.notifications.slice(noticesSeen.current));
+      noticesSeen.current = count;
+    } else {
+      noticesSeen.current = count;
     }
-    noticesSeen.current = count;
-  }, [s.notifications.length, locked, work.phone.notifications]);
+    if (locked || banner || panel === "notification") return;
+    const next = bannerQueue.current.shift();
+    if (!next) return;
+    clearTimeout(bannerTimer.current);
+    setBanner(next);
+    bannerTimer.current = setTimeout(() => setBanner(""), 4000);
+  }, [s.notifications.length, locked, work.phone.notifications, banner, panel]);
+  // Clear any pending banner timer on unmount.
+  useEffect(() => () => clearTimeout(bannerTimer.current), []);
   const dismissNotice = (index: number) =>
     update({
       ...runtimeRef.current,
@@ -707,6 +730,7 @@ function PhoneRuntime({
             <button
               className="device-banner"
               onClick={() => {
+                clearTimeout(bannerTimer.current);
                 setBanner("");
                 setPanel("notification");
               }}
@@ -1019,6 +1043,7 @@ function AppContent({
               name={name}
               items={shown}
               creator={creator}
+              readIds={state.read}
               onRead={onRead}
               onItem={read}
               onAdd={onAdd}

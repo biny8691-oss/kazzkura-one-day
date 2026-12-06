@@ -271,6 +271,13 @@ export function MymyKakao(p: SkinProps) {
               .filter((g) => g.title.includes(query.trim()))
               .map((g) => {
                 const last = g.items.at(-1)!;
+                // Unread = visible in this chat but not yet tapped. p.items
+                // only holds visible items, so anything here not in the
+                // runtime read set is unread; the badge shrinks as each
+                // message is read and disappears when all are read.
+                const unread = g.items.filter(
+                  (i) => !p.readIds?.includes(i.id),
+                ).length;
                 return (
                   <button
                     className="kzkr kzkcr"
@@ -281,6 +288,7 @@ export function MymyKakao(p: SkinProps) {
                     <span className="kzkn">
                       <b>{g.title}</b>
                     </span>
+                    {unread > 0 && <b className="kzkbd">{unread}</b>}
                   </button>
                 );
               })}
