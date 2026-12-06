@@ -13,7 +13,7 @@
         },
         {
           "body": "你也辛苦了！",
-          "hidden": false,
+          "hidden": true,
           "id": "kakao-sakura-02a",
           "senderId": "owner",
           "time": "2026-12-04 21:06"
@@ -3579,6 +3579,23 @@
     {
       "actions": [
         {
+          "key": "kakao-sakura-02a",
+          "type": "unlock",
+          "value": true
+        }
+      ],
+      "event": "read",
+      "id": "unlock-kakao-sakura-01",
+      "label": "读了 kakao-sakura-01",
+      "next": [
+        "gate-round2"
+      ],
+      "target": "kakao-sakura-01",
+      "type": "event"
+    },
+    {
+      "actions": [
+        {
           "key": "kakao-sakura-02b",
           "type": "unlock",
           "value": true
@@ -5140,7 +5157,7 @@
     "time": "21:41",
     "wallpaper": "snow"
   },
-  "revision": 24,
+  "revision": 25,
   "scriptVersion": 1,
   "tests": [
     {
