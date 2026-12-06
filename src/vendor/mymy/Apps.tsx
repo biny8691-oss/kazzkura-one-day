@@ -613,11 +613,14 @@ export function MymyX(p: SkinProps) {
     [reposts, setReposts] = useSkinState<string[]>(p, "mymyXReposts", []),
     [marks, setMarks] = useSkinState<string[]>(p, "mymyXMarks", []),
     [query, setQuery] = useState("");
-  // Dwell counting for the round gate: a fan post counts once after staying
+  // Dwell counting for the round gate: a post counts as read once after staying
   // visible on screen for about 1 second. Fast scrolling past does not count,
-  // liking does not count, and alt posts (sender xk29fm71) never count.
-  // The engine itself only advances the count once per distinct post, so a
-  // repeat dwell or a tap on the same post cannot count twice.
+  // liking does not count. Alt posts (sender xk29fm71) also count as read by
+  // dwell (so the gate's read:x-alt-N conditions can be met from the feed),
+  // but they never count toward the 5 fan posts: the engine's fan-count tick
+  // nodes only exist for fan posts. The engine itself only advances the count
+  // once per distinct post, so a repeat dwell or a tap on the same post cannot
+  // count twice.
   const [dwelled, setDwelled] = useSkinState<string[]>(p, "mymyXDwelled", []);
   const dwelledRef = useRef(dwelled);
   dwelledRef.current = dwelled;
@@ -645,7 +648,7 @@ export function MymyX(p: SkinProps) {
                 dwellTimers.current.delete(id);
                 if (!el.isConnected || dwelledRef.current.includes(id)) return;
                 const item = propsRef.current.items.find((x) => x.id === id);
-                if (!item || item.sender === "xk29fm71") return;
+                if (!item) return;
                 const next = [...dwelledRef.current, id];
                 dwelledRef.current = next;
                 setDwelledRef.current(next);
