@@ -18,7 +18,7 @@ export function UnlockHandle({ onUnlock }: { onUnlock: () => void }) {
         setSwipeProgress(Math.min(Math.max(-info.offset.y / 100, 0), 1))
       }
       onDragEnd={() => {
-        if (swipeProgress > 0.5) onUnlock();
+        // Phone handles direction and distance for the entire lock screen.
         setSwipeProgress(0);
       }}
       onClick={onUnlock}

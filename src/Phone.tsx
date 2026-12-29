@@ -155,7 +155,7 @@ function PhoneRuntime({
   const [contextApp, setContextApp] = useState("");
   const [deviceScale, setDeviceScale] = useState(0.84);
   const shell = useRef<HTMLDivElement>(null);
-  const gesture = useRef({ x: 0, y: 0, time: 0, zone: "" });
+  const gesture = useRef({ pointer: -1, x: 0, y: 0, time: 0, zone: "" });
   const [launchOrigin, setLaunchOrigin] = useState(screenOrigin);
 
   const beginUnlock = () => {
@@ -403,9 +403,13 @@ function PhoneRuntime({
         <div
           className={`phone-screen wallpaper-${work.phone.wallpaper} ${locked ? "is-locked" : ""} ${app ? "in-app" : ""} ${keyboard ? "keyboard-open" : ""}`}
           data-app={app}
+          onPointerDownCapture={(e) => {
+            if (e.isPrimary) gestureConsumed.current = false;
+          }}
           onDragStart={(e) => e.preventDefault()}
           onPointerDown={(e) => {
-            gestureConsumed.current = false;
+            if (!e.isPrimary || e.button !== 0) return;
+            clearTimeout(pressTimer.current);
             const button = (e.target as HTMLElement).closest<HTMLElement>(
               "[data-app-id]",
             );
@@ -419,6 +423,7 @@ function PhoneRuntime({
               x = (e.clientX - box.left) / deviceScale,
               y = (e.clientY - box.top) / deviceScale;
             gesture.current = {
+              pointer: e.pointerId,
               x,
               y,
               time: Date.now(),
@@ -426,20 +431,36 @@ function PhoneRuntime({
             };
           }}
           onPointerMove={(e) => {
-            if (Math.abs(e.movementX) > 5 || Math.abs(e.movementY) > 5)
+            const g = gesture.current;
+            if (g.pointer !== e.pointerId) return;
+            const box = e.currentTarget.getBoundingClientRect();
+            if (
+              Math.hypot(
+                e.clientX - box.left - g.x * deviceScale,
+                e.clientY - box.top - g.y * deviceScale,
+              ) > 10
+            )
               clearTimeout(pressTimer.current);
           }}
-          onPointerCancel={() => clearTimeout(pressTimer.current)}
-          onPointerUp={(e) => {
+          onPointerCancel={(e) => {
+            if (gesture.current.pointer !== e.pointerId) return;
+            gesture.current.pointer = -1;
             clearTimeout(pressTimer.current);
+          }}
+          onPointerUp={(e) => {
+            const g = gesture.current;
+            if (g.pointer !== e.pointerId) return;
+            g.pointer = -1;
+            clearTimeout(pressTimer.current);
+            if (!g.zone || gestureConsumed.current) return;
             const box = e.currentTarget.getBoundingClientRect(),
-              y = (e.clientY - box.top) / deviceScale,
-              g = gesture.current;
-            const dy = y - g.y;
+              dx = (e.clientX - box.left) / deviceScale - g.x,
+              dy = (e.clientY - box.top) / deviceScale - g.y;
+            if (Math.hypot(dx, dy) > 12) gestureConsumed.current = true;
+            if (Math.abs(dy) < Math.abs(dx) * 1.25) return;
             if (g.zone === "top" && dy > 65)
               setPanel(g.x > 230 ? "control" : "notification");
             else if ((g.zone === "bottom" || g.zone === "lock") && dy < -55) {
-              gestureConsumed.current = true;
               if (!locked) captureApp();
               setKeyboard(false);
               if (panel) {
@@ -447,7 +468,6 @@ function PhoneRuntime({
               } else if (locked) {
                 beginUnlock();
               } else if (g.zone === "bottom" && Date.now() - g.time > 450) {
-                captureApp();
                 setPanel("switcher");
               } else {
                 setApp("");
@@ -457,6 +477,19 @@ function PhoneRuntime({
             }
           }}
           onClickCapture={(e) => {
+            if (
+              e.detail > 0 &&
+              gestureConsumed.current &&
+              e.target instanceof Element &&
+              e.target.closest(
+                ".status-bar, .device-lock, .home-indicator, [data-app-id]",
+              )
+            ) {
+              gestureConsumed.current = false;
+              e.preventDefault();
+              e.stopPropagation();
+              return;
+            }
             const target = (e.target as HTMLElement).closest(
               ".home-app-grid button,.dock button",
             );
@@ -852,7 +885,6 @@ function PhoneRuntime({
             className="home-indicator"
             aria-label="返回桌面"
             onClick={() => {
-              if (gestureConsumed.current) return;
               if (locked) {
                 beginUnlock();
                 return;
