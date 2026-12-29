@@ -160,6 +160,7 @@ export function HomeLauncher(p: Props) {
   const beginSwipe = (e: PointerEvent<HTMLDivElement>) => {
     if (
       editing ||
+      !e.isPrimary ||
       e.button !== 0 ||
       !(e.target as HTMLElement).closest(".home-pages")
     )
@@ -207,8 +208,13 @@ export function HomeLauncher(p: Props) {
     e.stopPropagation();
     const dx = e.clientX - gesture.x;
     const origin = Math.round(gesture.left / el.clientWidth);
+    const distance = Math.abs(dx);
+    const flick =
+      distance >= 24 &&
+      distance / Math.max(1, Date.now() - gesture.started) >= 0.45;
     const step =
-      !cancelled && Math.abs(dx) > el.getBoundingClientRect().width * 0.14
+      !cancelled &&
+      (flick || distance > el.getBoundingClientRect().width * 0.14)
         ? dx < 0
           ? 1
           : -1
@@ -226,7 +232,7 @@ export function HomeLauncher(p: Props) {
     });
 
   const start = (e: PointerEvent<HTMLButtonElement>, entry: HomeEntry) => {
-    if (e.button !== 0) return;
+    if (!e.isPrimary || e.button !== 0) return;
     e.stopPropagation();
     suppress.current = false;
     drag.current = {
@@ -248,7 +254,7 @@ export function HomeLauncher(p: Props) {
   const move = (e: PointerEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     const d = drag.current;
-    if (!d) return;
+    if (!d || d.pointer !== e.pointerId) return;
     const distance = Math.hypot(e.clientX - d.x, e.clientY - d.y);
     if (distance > 7 && (editing || Date.now() - d.started > 450)) {
       d.active = true;
@@ -307,7 +313,11 @@ export function HomeLauncher(p: Props) {
         clearTimeout(edge.current);
         edge.current = undefined;
       }
-    } else if (distance > 10) clearTimeout(timer.current);
+    } else if (distance > 10) {
+      clearTimeout(timer.current);
+      suppress.current = true;
+      drag.current = null;
+    }
   };
   const end = (e: PointerEvent<HTMLButtonElement>) => {
     e.stopPropagation();
@@ -444,6 +454,8 @@ export function HomeLauncher(p: Props) {
       onPointerMove={move}
       onPointerUp={end}
       onPointerCancel={() => {
+        clearTimeout(edge.current);
+        edge.current = undefined;
         clearTimeout(timer.current);
         drag.current = null;
         setGhost(null);
@@ -529,7 +541,10 @@ export function HomeLauncher(p: Props) {
       onPointerDownCapture={beginSwipe}
       onPointerMoveCapture={moveSwipe}
       onPointerUpCapture={(e) => finishSwipe(e)}
-      onPointerCancelCapture={(e) => finishSwipe(e, true)}
+      onPointerCancelCapture={(e) => {
+        clearTimeout(timer.current);
+        finishSwipe(e, true);
+      }}
       onPointerDown={(e) => {
         if ((e.target as HTMLElement).closest("button,input,select,label"))
           return;
